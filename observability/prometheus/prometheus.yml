@@ -1,0 +1,23 @@
+# How often to read each service's numbers. Short, so a local test shows up quickly.
+global:
+  scrape_interval: 5s
+  evaluation_interval: 5s
+  # The services answer in the classic Prometheus text format. Without this, Prometheus 3 asks for a newer
+  # format first and the services reply "406 not acceptable".
+  scrape_protocols: [PrometheusText0.0.4]
+
+scrape_configs:
+  - job_name: link-service
+    metrics_path: /actuator/prometheus
+    static_configs:
+      - targets: ["host.docker.internal:8081"]
+
+  - job_name: redirect-service
+    metrics_path: /actuator/prometheus
+    static_configs:
+      - targets: ["host.docker.internal:8082"]
+
+  - job_name: analytics-service
+    metrics_path: /actuator/prometheus
+    static_configs:
+      - targets: ["host.docker.internal:8083"]
