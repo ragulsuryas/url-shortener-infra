@@ -1,0 +1,83 @@
+# Postgres for the cluster. Local and benchmark use only. In production this would be a managed database.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: postgres-init
+  namespace: urlshort
+data:
+  init.sh: |
+    # Runs once, the first time the data disk is empty
+    psql -U postgres <<SQL
+    CREATE ROLE link_service LOGIN PASSWORD '$LINK_PASSWORD';
+    CREATE ROLE redirect_service LOGIN PASSWORD '$REDIRECT_PASSWORD';
+    CREATE DATABASE link_service OWNER link_service;
+    SQL
+    # redirect_service may only read the tables that link_service creates
+    psql -U postgres -d link_service <<SQL
+    GRANT USAGE ON SCHEMA public TO redirect_service;
+    ALTER DEFAULT PRIVILEGES FOR ROLE link_service IN SCHEMA public GRANT SELECT ON TABLES TO redirect_service;
+    SQL
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: postgres
+  namespace: urlshort
+spec:
+  selector:
+    app: postgres
+  ports:
+    - port: 5432
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: postgres
+  namespace: urlshort
+spec:
+  serviceName: postgres
+  replicas: 1
+  selector:
+    matchLabels:
+      app: postgres
+  template:
+    metadata:
+      labels:
+        app: postgres
+    spec:
+      containers:
+        - name: postgres
+          image: postgres:16
+          envFrom:
+            - secretRef:
+                name: postgres-secret
+          ports:
+            - containerPort: 5432
+          readinessProbe:
+            exec:
+              command: ["pg_isready", "-U", "postgres"]
+            periodSeconds: 5
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+            limits:
+              memory: 1Gi
+          volumeMounts:
+            - name: data
+              mountPath: /var/lib/postgresql/data
+              subPath: pgdata
+            - name: init
+              mountPath: /docker-entrypoint-initdb.d
+      volumes:
+        - name: init
+          configMap:
+            name: postgres-init
+  volumeClaimTemplates:
+    - metadata:
+        name: data
+      spec:
+        accessModes: ["ReadWriteOnce"]
+        resources:
+          requests:
+            storage: 2Gi

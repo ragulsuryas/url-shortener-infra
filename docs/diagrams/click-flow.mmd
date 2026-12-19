@@ -1,0 +1,22 @@
+sequenceDiagram
+    autonumber
+    participant R as redirect-service
+    participant K as Kafka (clicks, 3 partitions)
+    participant A as analytics-service
+    participant D as PostgreSQL (clicks)
+    participant L as link-service
+    actor U as Owner (UI)
+
+    R--)K: {eventId, code, time, referrer}  key = code
+    Note over R,K: acks=1, 200 ms max wait.<br/>On failure the click is dropped and counted.
+
+    K->>A: poll (consumer group "analytics")
+    A->>D: INSERT ... ON CONFLICT (event_id) DO NOTHING
+    Note over A,D: event_id is the primary key,<br/>so a redelivered message is harmless
+
+    U->>L: GET /api/v1/links/{code}/stats
+    L->>L: is this link yours? (else 404)
+    L->>A: GET /api/v1/stats/{code}  + X-Internal-Key
+    A->>D: total, per hour (24h), top referrers
+    A-->>L: stats JSON
+    L-->>U: stats JSON

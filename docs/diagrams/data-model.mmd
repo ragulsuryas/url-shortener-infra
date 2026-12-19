@@ -1,0 +1,20 @@
+erDiagram
+    USERS ||--o{ LINKS : owns
+    USERS {
+        bigint id PK
+        text email UK
+        text password_hash
+    }
+    LINKS {
+        bigint id PK "code = Base62(shuffle(id))"
+        text long_url
+        bigint owner_id FK "null for anonymous"
+        timestamptz created_at
+        timestamptz expires_at
+    }
+    CLICKS {
+        uuid event_id PK "makes redelivery safe"
+        varchar code "index with clicked_at"
+        timestamptz clicked_at
+        varchar referrer
+    }

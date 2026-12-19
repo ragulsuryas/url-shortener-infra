@@ -1,0 +1,11 @@
+flowchart LR
+    s1["link-service<br/>/actuator/prometheus"]
+    s2["redirect-service<br/>/actuator/prometheus"]
+    s3["analytics-service<br/>/actuator/prometheus"]
+    p[("Prometheus<br/>scrapes every 5 s<br/>stores history")]
+    g["Grafana<br/>dashboard from JSON"]
+
+    s1 --> p
+    s2 --> p
+    s3 --> p
+    p --> g

@@ -1,0 +1,15 @@
+flowchart TD
+    A{"What failed?"}
+    A -->|Redis| R["Circuit breaker opens<br/>Redirects use PostgreSQL<br/>Slower, still correct"]
+    A -->|Kafka| K["Click events are dropped and counted<br/>Redirects unaffected"]
+    A -->|analytics-service| N["Stats show 'unavailable'<br/>Redirects and link creation unaffected<br/>Kafka keeps the events"]
+    A -->|"analytics database"| M["Consumer retries 1 s to 30 s<br/>Lag grows, no data lost"]
+    A -->|link-service| L["No new links, no login<br/>Existing links keep redirecting"]
+    A -->|PostgreSQL| P["Cached links still redirect (up to 5 min)<br/>Uncached links fail<br/>Creating links fails"]
+
+    classDef ok fill:#eef7ee,stroke:#3c8d40,color:#000;
+    classDef warn fill:#fff4e0,stroke:#d68910,color:#000;
+    classDef bad fill:#fde8e8,stroke:#c0392b,color:#000;
+    class R,K,N,M ok;
+    class L warn;
+    class P bad;

@@ -1,0 +1,23 @@
+flowchart LR
+    in(["Request from the UI"]) --> RL["<b>RateLimitInterceptor</b><br/>token bucket in Redis<br/>fails open if Redis is down"]
+    RL -->|"over the limit"| R429(["429"])
+    RL --> SEC["<b>Security filter</b><br/>checks the JWT,<br/>bad token gives 401"]
+    SEC --> AU["<b>AuthController</b><br/>register, login<br/>signed JWT"]
+    SEC --> LC["<b>LinkController</b><br/>create, list, delete, stats"]
+    LC --> LS["<b>LinkService</b><br/>URL validation, expiry,<br/>owner checks"]
+    LS --> CS["<b>CodeShuffler</b><br/>id to Feistel shuffle<br/>to Base62 code"]
+    LS --> REPO["<b>LinkRepository</b>"]
+    REPO --> PG[("PostgreSQL<br/>users, links")]
+    RL <--> RD[("Redis<br/>counters")]
+    LC -->|"stats"| AC["<b>AnalyticsClient</b><br/>X-Internal-Key,<br/>2 s timeout"]
+    AC -->|"analytics down"| S503(["503 Stats unavailable"])
+    AC -.-> AN["analytics-service"]
+
+    classDef svc fill:#dbeafe,stroke:#2563eb,color:#111
+    classDef store fill:#fef9c3,stroke:#ca8a04,color:#111
+    classDef bad fill:#f1f5f9,stroke:#64748b,color:#111
+    classDef ext fill:#dcfce7,stroke:#16a34a,color:#111
+    class RL,SEC,AU,LC,LS,CS,REPO,AC svc
+    class PG,RD store
+    class R429,S503 bad
+    class AN ext

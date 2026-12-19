@@ -1,0 +1,22 @@
+flowchart LR
+    K{{"Kafka topic clicks<br/>3 partitions, key = code"}} --> CL["<b>ClickListener</b><br/>consumer group 'analytics'<br/>skips unreadable messages"]
+    CL --> CR["<b>ClickRepository</b><br/>INSERT ... ON CONFLICT<br/>(event_id) DO NOTHING"]
+    CR -->|"new"| N(["counted once"])
+    CR -->|"already stored"| D(["duplicate ignored"])
+    CR --> PG[("PostgreSQL<br/>clicks")]
+    CL -.->|"database down"| RT["<b>Retry handler</b><br/>wait 1 s, 2 s ... 30 s<br/>never skips the message"]
+    RT -.-> CL
+
+    L["link-service"] -->|"GET stats + X-Internal-Key"| SC["<b>StatsController</b><br/>constant-time key check<br/>wrong key gives 401"]
+    SC --> SS["<b>StatsService</b><br/>total, 24 hourly buckets,<br/>top 5 referrers"]
+    SS --> ST["<b>StatsRepository</b>"]
+    ST --> PG
+
+    classDef ana fill:#dcfce7,stroke:#16a34a,color:#111
+    classDef store fill:#fef9c3,stroke:#ca8a04,color:#111
+    classDef link fill:#dbeafe,stroke:#2563eb,color:#111
+    classDef note fill:#f1f5f9,stroke:#64748b,color:#111
+    class CL,CR,RT,SC,SS,ST ana
+    class K,PG store
+    class L link
+    class N,D note

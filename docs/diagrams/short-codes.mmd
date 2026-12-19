@@ -1,0 +1,10 @@
+flowchart LR
+    id["Row id<br/>42"] --> shuffle["Feistel shuffle<br/>(secret key)"]
+    shuffle --> n["Scrambled number<br/>8,274,019,336"]
+    n --> b62["Base62"]
+    b62 --> code["7 characters<br/>Ab3dE9x"]
+
+    code2["Incoming code"] --> d62["Base62 decode"]
+    d62 --> un["Unshuffle"]
+    un --> id2["Row id"]
+    id2 --> lookup[("Primary key lookup")]

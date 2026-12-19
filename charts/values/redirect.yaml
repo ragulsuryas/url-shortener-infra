@@ -1,0 +1,22 @@
+# redirect-service on the local k3d cluster
+name: redirect-service
+image:
+  repository: redirect-service
+  tag: local
+  pullPolicy: Never
+port: 8082
+replicas: 2              # two copies, spread over the worker nodes
+env:
+  DB_URL: jdbc:postgresql://postgres:5432/link_service
+  DB_USERNAME: redirect_service   # read-only user
+  REDIS_HOST: redis
+  REDIS_PORT: "6379"
+  MANAGEMENT_ENDPOINTS: health,prometheus
+  MANAGEMENT_OTLP_METRICS_EXPORT_ENABLED: "false"   # nothing listens for pushed metrics. Prometheus reads them instead
+  CODE_SHUFFLE_KEY: dev-shuffle-key   # must match link-service
+  KAFKA_ENABLED: "false"              # no Kafka in the cluster yet
+secretEnv:
+  - { name: DB_PASSWORD, secret: postgres-secret, key: REDIRECT_PASSWORD }
+ingress:
+  enabled: true
+  host: go.localhost

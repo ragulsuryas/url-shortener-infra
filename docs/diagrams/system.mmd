@@ -1,0 +1,52 @@
+flowchart LR
+    user(["<b>Browser</b>"])
+
+    subgraph DOM [" Public addresses "]
+        direction TB
+        go["<b>go.</b><br/>short-link redirects"]
+        api["<b>api.</b><br/>link management"]
+        app["<b>app.</b><br/>web UI"]
+    end
+
+    subgraph SVC [" Services "]
+        direction TB
+        R["<b>redirect-service</b><br/>the hot path<br/><i>p99 goal under 50 ms</i>"]
+        A["<b>analytics-service</b><br/>consume clicks,<br/>answer stats"]
+        L["<b>link-service</b><br/>accounts, create, list,<br/>delete, stats proxy"]
+    end
+
+    subgraph DATA [" Data "]
+        direction TB
+        redis[("<b>Redis</b><br/>link cache, 5 min<br/>rate-limit counters")]
+        kafka{{"<b>Kafka</b><br/>topic clicks"}}
+        pga[("<b>PostgreSQL</b><br/>clicks")]
+        pg[("<b>PostgreSQL</b><br/>users and links")]
+    end
+
+    user ==>|"GET /code"| go
+    user --> app
+    app --> api
+    go ==> R
+    api --> L
+
+    R ==>|"1 cache"| redis
+    R -.->|"2 on a miss"| pg
+    R -.->|"click, may drop"| kafka
+    L --> pg
+    L -.->|"stats"| A
+    kafka --> A
+    A --> pga
+
+    classDef hot fill:#fee2e2,stroke:#dc2626,color:#111,stroke-width:2.5px
+    classDef link fill:#dbeafe,stroke:#2563eb,color:#111
+    classDef ana fill:#dcfce7,stroke:#16a34a,color:#111
+    classDef store fill:#fef9c3,stroke:#ca8a04,color:#111
+    classDef edge fill:#eef2ff,stroke:#6366f1,color:#111
+    class R hot
+    class L link
+    class A ana
+    class redis,pg,kafka,pga store
+    class app,api,go,user edge
+    style DOM fill:#f8fafc,stroke:#cbd5e1
+    style SVC fill:#f8fafc,stroke:#cbd5e1
+    style DATA fill:#f8fafc,stroke:#cbd5e1

@@ -1,0 +1,17 @@
+sequenceDiagram
+    autonumber
+    actor U as User or visitor
+    participant L as link-service
+    participant C as Redis
+    participant D as PostgreSQL
+
+    U->>L: POST /api/v1/links {longUrl}
+    L->>C: rate limit check (token bucket)
+    alt Over the limit
+        L-->>U: 429
+    else Allowed (or Redis down: fail open)
+        L->>L: validate URL (scheme, host, private ranges)
+        L->>D: INSERT row, get numeric id
+        L->>L: code = Base62(shuffle(id))
+        L-->>U: 201 {code, shortUrl}
+    end

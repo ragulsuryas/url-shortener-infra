@@ -1,0 +1,5 @@
+apiVersion: v2
+name: service
+description: One chart for every Spring Boot service in the URL shortener. Each service has its own values file.
+version: 0.1.0
+appVersion: "0.0.1"

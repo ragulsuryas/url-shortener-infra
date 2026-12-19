@@ -1,0 +1,19 @@
+# Defaults. Each service overrides these in charts/values/<service>.yaml
+name: service
+image:
+  repository: service
+  tag: local
+  pullPolicy: IfNotPresent
+port: 8080
+replicas: 1
+env: {}          # plain settings: NAME: value
+secretEnv: []    # settings from a Secret: - { name: DB_PASSWORD, secret: postgres-secret, key: LINK_PASSWORD }
+resources:
+  requests:
+    cpu: 250m
+    memory: 384Mi
+  limits:
+    memory: 512Mi
+ingress:
+  enabled: false
+  host: ""

@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1130" viewBox="0 0 1500 1130" font-family="Helvetica Neue, Helvetica, Arial, sans-serif">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#111827"/></marker><filter id="sh" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-opacity="0.18"/></filter><linearGradient id="g_7c3aed" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a78bfa"/><stop offset="1" stop-color="#7c3aed"/></linearGradient><linearGradient id="g_ea580c" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fb923c"/><stop offset="1" stop-color="#ea580c"/></linearGradient><linearGradient id="g_2563eb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#60a5fa"/><stop offset="1" stop-color="#2563eb"/></linearGradient><linearGradient id="g_16a34a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4ade80"/><stop offset="1" stop-color="#16a34a"/></linearGradient><linearGradient id="g_dc2626" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f87171"/><stop offset="1" stop-color="#dc2626"/></linearGradient><linearGradient id="g_1f2937" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4b5563"/><stop offset="1" stop-color="#1f2937"/></linearGradient><linearGradient id="g_ca8a04" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#facc15"/><stop offset="1" stop-color="#ca8a04"/></linearGradient><linearGradient id="g_0d9488" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2dd4bf"/><stop offset="1" stop-color="#0d9488"/></linearGradient><linearGradient id="g_db2777" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f472b6"/><stop offset="1" stop-color="#db2777"/></linearGradient><linearGradient id="g_64748b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#94a3b8"/><stop offset="1" stop-color="#64748b"/></linearGradient></defs>
+<rect width="1500" height="1130" fill="#e6e0f5"/>
+<rect x="28" y="28" width="1444" height="1074" rx="26" fill="#ffffff"/>
+<rect x="118" y="68" width="64" height="64" rx="15" fill="url(#g_7c3aed)" filter="url(#sh)"/>
+<g transform="translate(150,100)" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="0" cy="-8" r="9"/><path d="M-17,19 a17,15 0 0 1 34,0"/></g>
+<text x="150" y="156" font-size="15.5" font-weight="700" fill="#111827" text-anchor="middle" >Browser</text>
+<text x="150" y="175" font-size="13" font-weight="500" fill="#475569" text-anchor="middle" >web UI and short links</text>
+<rect x="668" y="68" width="64" height="64" rx="15" fill="url(#g_ea580c)" filter="url(#sh)"/>
+<g transform="translate(700,100)" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M-18,12 h30 a10,10 0 0 0 0,-20 a14,14 0 0 0 -27,-3 a11,11 0 0 0 -3,23 z" fill="#fff" stroke="none"/></g>
+<text x="746" y="98" font-size="15.5" font-weight="700" fill="#111827" text-anchor="start" >Cloudflare DNS</text>
+<text x="746" y="118" font-size="13" font-weight="500" fill="#475569" text-anchor="start" >records set to DNS only</text>
+<polyline points="190,100 660,100" fill="none" stroke="#111827" stroke-width="1.8" stroke-dasharray="6 5" marker-end="url(#ar)" stroke-linejoin="round"/>
+<rect x="350.0" y="80" width="150" height="20" fill="#fff"/>
+<text x="425" y="95" font-size="13" font-weight="600" fill="#111827" text-anchor="middle" >1  resolve app. api. go.</text>
+<rect x="60" y="215" width="870" height="490" rx="14" fill="none" stroke="#2563eb" stroke-width="1.8" stroke-dasharray="7 6"/>
+<rect x="74" y="202" width="292.4" height="26" fill="#fff"/>
+<rect x="78" y="206" width="18" height="18" rx="4" fill="#2563eb"/>
+<text x="104" y="220" font-size="15.5" font-weight="800" fill="#111827" text-anchor="start" >Google Cloud  ·  asia-southeast1</text>
+<rect x="90" y="262" width="810" height="230" rx="14" fill="#f3fbf5" stroke="#16a34a" stroke-width="2.2" stroke-dasharray="0"/>
+<rect x="104" y="249" width="333.4" height="26" fill="#fff"/>
+<rect x="108" y="253" width="18" height="18" rx="4" fill="#16a34a"/>
+<text x="134" y="267" font-size="15.5" font-weight="800" fill="#111827" text-anchor="start" >Cloud Run  ·  scales 0 to 2 instances</text>
+<rect x="198" y="328" width="64" height="64" rx="15" fill="url(#g_2563eb)" filter="url(#sh)"/>
+<g transform="translate(230,360)" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><rect x="-16" y="-14" width="32" height="28" rx="2"/><rect x="-7" y="-6" width="14" height="12" fill="#fff" stroke="none"/><path d="M-22,-8 h6 M-22,0 h6 M-22,8 h6 M16,-8 h6 M16,0 h6 M16,8 h6"/></g>
+<text x="230" y="416" font-size="15.5" font-weight="700" fill="#111827" text-anchor="middle" >Web UI</text>
+<text x="230" y="435" font-size="13" font-weight="500" fill="#475569" text-anchor="middle" >app.  React</text>
+<rect x="458" y="328" width="64" height="64" rx="15" fill="url(#g_2563eb)" filter="url(#sh)"/>
+<g transform="translate(490,360)" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><rect x="-16" y="-14" width="32" height="28" rx="2"/><rect x="-7" y="-6" width="14" height="12" fill="#fff" stroke="none"/><path d="M-22,-8 h6 M-22,0 h6 M-22,8 h6 M16,-8 h6 M16,0 h6 M16,8 h6"/></g>
+<text x="490" y="416" font-size="15.5" font-weight="700" fill="#111827" text-anchor="middle" >link-service</text>
+<text x="490" y="435" font-size="13" font-weight="500" fill="#475569" text-anchor="middle" >api.  :8081</text>
+<rect x="718" y="328" width="64" height="64" rx="15" fill="url(#g_dc2626)" filter="url(#sh)"/>
+<g transform="translate(750,360)" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><rect x="-16" y="-14" width="32" height="28" rx="2"/><rect x="-7" y="-6" width="14" height="12" fill="#fff" stroke="none"/><path d="M-22,-8 h6 M-22,0 h6 M-22,8 h6 M16,-8 h6 M16,0 h6 M16,8 h6"/></g>
+<text x="750" y="416" font-size="15.5" font-weight="700" fill="#111827" text-anchor="middle" >redirect-service</text>
+<text x="750" y="435" font-size="13" font-weight="500" fill="#475569" text-anchor="middle" >go.  :8082  hot path</text>
+<polyline points="680,134 680,185 230,185 230,324" fill="none" stroke="#111827" stroke-width="1.8" stroke-dasharray="6 5" marker-end="url(#ar)" stroke-linejoin="round"/>
+<rect x="308.0" y="173" width="44" height="20" fill="#fff"/>
+<text x="330" y="188" font-size="13" font-weight="600" fill="#111827" text-anchor="middle" >app.</text>
+<polyline points="700,134 700,160 490,160 490,324" fill="none" stroke="#111827" stroke-width="1.8" stroke-dasharray="6 5" marker-end="url(#ar)" stroke-linejoin="round"/>
+<rect x="568.0" y="148" width="44" height="20" fill="#fff"/>
+<text x="590" y="163" font-size="13" font-weight="600" fill="#111827" text-anchor="middle" >api.</text>
+<polyline points="722,134 722,324" fill="none" stroke="#111827" stroke-width="1.8" stroke-dasharray="6 5" marker-end="url(#ar)" stroke-linejoin="round"/>
+<rect x="704.0" y="278" width="36" height="20" fill="#fff"/>
+<text x="722" y="293" font-size="13" font-weight="600" fill="#111827" text-anchor="middle" >go.</text>
+<polyline points="264,360 456,360" fill="none" stroke="#111827" stroke-width="1.8" stroke-dasharray="6 5" marker-end="url(#ar)" stroke-linejoin="round"/>
+<rect x="328.0" y="340" width="64" height="20" fill="#fff"/>
+<text x="360" y="355" font-size="13" font-weight="600" fill="#111827" text-anchor="middle" >API calls</text>
+<rect x="268" y="558" width="64" height="64" rx="15" fill="url(#g_dc2626)" filter="url(#sh)"/>
+<g transform="translate(300,590)" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><rect x="-14" y="-3" width="28" height="22" rx="4"/><path d="M-8,-3 v-6 a8,8 0 0 1 16,0 v6"/><circle cx="0" cy="8" r="2.5" fill="#fff" stroke="none"/></g>
+<text x="300" y="646" font-size="15.5" font-weight="700" fill="#111827" text-anchor="middle" >Secret Manager</text>
+<text x="300" y="665" font-size="13" font-weight="500" fill="#475569" text-anchor="middle" >keys and passwords</text>
+<rect x="568" y="558" width="64" height="64" rx="15" fill="url(#g_ea580c)" filter="url(#sh)"/>
+<g transform="translate(600,590)" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M0,-19 l17,10 v20 l-17,10 l-17,-10 v-20 z"/><path d="M0,-19 v20 M-17,-9 l17,10 l17,-10"/></g>
+<text x="600" y="646" font-size="15.5" font-weight="700" fill="#111827" text-anchor="middle" >Artifact Registry</text>
+<text x="600" y="665" font-size="13" font-weight="500" fill="#475569" text-anchor="middle" >one image per commit</text>
+<polyline points="300,550 300,492" fill="none" stroke="#111827" stroke-width="1.8" stroke-dasharray="6 5" marker-end="url(#ar)" stroke-linejoin="round"/>
+<rect x="248.0" y="509" width="104" height="20" fill="#fff"/>
+<text x="300" y="524" font-size="13" font-weight="600" fill="#111827" text-anchor="middle" >secrets at start</text>
+<polyline points="600,550 600,492" fill="none" stroke="#111827" stroke-width="1.8" stroke-dasharray="6 5" marker-end="url(#ar)" stroke-linejoin="round"/>
+<rect x="565.0" y="509" width="70" height="20" fill="#fff"/>
+<text x="600" y="524" font-size="13" font-weight="600" fill="#111827" text-anchor="middle" >image pull</text>
+<rect x="758" y="818" width="64" height="64" rx="15" fill="url(#g_1f2937)" filter="url(#sh)"/>
+<g transform="translate(790,850)" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="-12" cy="-12" r="5"/><circle cx="-12" cy="14" r="5"/><circle cx="12" cy="-2" r="5"/><path d="M-12,-7 v16 M-12,-2 q0,-0 12,-0"/></g>
+<text x="790" y="906" font-size="15.5" font-weight="700" fill="#111827" text-anchor="middle" >GitHub Actions</text>
+<text x="790" y="925" font-size="13" font-weight="500" fill="#475569" text-anchor="middle" >test, build, push, deploy</text>
+<polyline points="790,810 790,745 600,745 600,705" fill="none" stroke="#111827" stroke-width="1.8" stroke-dasharray="6 5" marker-end="url(#ar)" stroke-linejoin="round"/>
+<rect x="545.0" y="733" width="300" height="20" fill="#fff"/>
+<text x="695" y="748" font-size="13" font-weight="600" fill="#111827" text-anchor="middle" >Workload Identity Federation, no stored keys</text>
+<rect x="60" y="735" width="430" height="350" rx="14" fill="none" stroke="#7c3aed" stroke-width="1.8" stroke-dasharray="7 6"/>
+<rect x="74" y="722" width="161.2" height="26" fill="#fff"/>
+<rect x="78" y="726" width="18" height="18" rx="4" fill="#7c3aed"/>
+<text x="104" y="740" font-size="15.5" font-weight="800" fill="#111827" text-anchor="start" >Local monitoring</text>
+<rect x="128" y="818" width="64" height="64" rx="15" fill="url(#g_ea580c)" filter="url(#sh)"/>
+<g transform="translate(160,850)" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M0,-20 c4,10 14,12 14,24 a14,14 0 0 1 -28,0 c0,-8 6,-10 6,-18 c3,3 4,5 4,8 c2,-4 4,-8 4,-14 z" fill="#fff" stroke="none"/></g>
+<text x="160" y="906" font-size="15.5" font-weight="700" fill="#111827" text-anchor="middle" >Prometheus</text>
+<text x="160" y="925" font-size="13" font-weight="500" fill="#475569" text-anchor="middle" >scrape every 5 s</text>
+<rect x="358" y="818" width="64" height="64" rx="15" fill="url(#g_ea580c)" filter="url(#sh)"/>
+<g transform="translate(390,850)" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M-15,16 v-12 M-5,16 v-24 M5,16 v-16 M15,16 v-30"/></g>
+<text x="390" y="906" font-size="15.5" font-weight="700" fill="#111827" text-anchor="middle" >Grafana</text>
+<text x="390" y="925" font-size="13" font-weight="500" fill="#475569" text-anchor="middle" >26-panel dashboard</text>
+<polyline points="196,850 354,850" fill="none" stroke="#111827" stroke-width="1.8" stroke-dasharray="6 5" marker-end="url(#ar)" stroke-linejoin="round"/>
+<rect x="248.0" y="830" width="54" height="20" fill="#fff"/>
+<text x="275" y="845" font-size="13" font-weight="600" fill="#111827" text-anchor="middle" >queries</text>
+<rect x="128" y="953" width="64" height="64" rx="15" fill="url(#g_64748b)" filter="url(#sh)"/>
+<g transform="translate(160,985)" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M-14,-14 h28 M-14,-5 h20 M-14,4 h28 M-14,13 h14"/></g>
+<text x="160" y="1041" font-size="15.5" font-weight="700" fill="#111827" text-anchor="middle" >Loki</text>
+<text x="160" y="1060" font-size="13" font-weight="500" fill="#475569" text-anchor="middle" >logs (next)</text>
+<rect x="358" y="953" width="64" height="64" rx="15" fill="url(#g_64748b)" filter="url(#sh)"/>
+<g transform="translate(390,985)" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="0" cy="0" r="16"/><path d="M0,-8 v8 l7,5"/></g>
+<text x="390" y="1041" font-size="15.5" font-weight="700" fill="#111827" text-anchor="middle" >Tempo</text>
+<text x="390" y="1060" font-size="13" font-weight="500" fill="#475569" text-anchor="middle" >traces (next)</text>
+<rect x="990" y="215" width="440" height="305" rx="14" fill="none" stroke="#16a34a" stroke-width="1.8" stroke-dasharray="7 6"/>
+<rect x="1004" y="202" width="243.2" height="26" fill="#fff"/>
+<rect x="1008" y="206" width="18" height="18" rx="4" fill="#16a34a"/>
+<text x="1034" y="220" font-size="15.5" font-weight="800" fill="#111827" text-anchor="start" >Managed data  ·  Singapore</text>
+<rect x="1018" y="268" width="64" height="64" rx="15" fill="url(#g_16a34a)" filter="url(#sh)"/>
+<g transform="translate(1050,300)" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="0" cy="-13" rx="16" ry="6"/><path d="M-16,-13 v26 a16,6 0 0 0 32,0 v-26"/><path d="M-16,0 a16,6 0 0 0 32,0"/></g>
+<text x="1096" y="298" font-size="15.5" font-weight="700" fill="#111827" text-anchor="start" >Neon PostgreSQL</text>
+<text x="1096" y="318" font-size="13" font-weight="500" fill="#475569" text-anchor="start" >users and links</text>
+<rect x="1018" y="398" width="64" height="64" rx="15" fill="url(#g_db2777)" filter="url(#sh)"/>
+<g transform="translate(1050,430)" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M0,-18 l18,8 l-18,8 l-18,-8 z"/><path d="M-18,0 l18,8 l18,-8"/><path d="M-18,10 l18,8 l18,-8"/></g>
+<text x="1096" y="428" font-size="15.5" font-weight="700" fill="#111827" text-anchor="start" >Upstash Redis</text>
+<text x="1096" y="448" font-size="13" font-weight="500" fill="#475569" text-anchor="start" >cache and rate limits</text>
+<polyline points="784,372 1010,372 1010,430 1016,430" fill="none" stroke="#111827" stroke-width="1.8" stroke-dasharray="6 5" marker-end="url(#ar)" stroke-linejoin="round"/>
+<rect x="830.0" y="352" width="140" height="20" fill="#fff"/>
+<text x="900" y="367" font-size="13" font-weight="600" fill="#111827" text-anchor="middle" >cache lookup, 500 ms</text>
+<polyline points="784,346 1000,346 1000,300 1016,300" fill="none" stroke="#111827" stroke-width="1.8" stroke-dasharray="6 5" marker-end="url(#ar)" stroke-linejoin="round"/>
+<rect x="815.0" y="326" width="130" height="20" fill="#fff"/>
+<text x="880" y="341" font-size="13" font-weight="600" fill="#111827" text-anchor="middle" >on a miss, read-only</text>
+<polyline points="490,324 490,236 1050,236 1050,264" fill="none" stroke="#111827" stroke-width="1.8" stroke-dasharray="6 5" marker-end="url(#ar)" stroke-linejoin="round"/>
+<rect x="695.0" y="224" width="130" height="20" fill="#fff"/>
+<text x="760" y="239" font-size="13" font-weight="600" fill="#111827" text-anchor="middle" >create, list, delete</text>
+<rect x="990" y="570" width="440" height="515" rx="14" fill="none" stroke="#ca8a04" stroke-width="1.8" stroke-dasharray="7 6"/>
+<rect x="1004" y="557" width="333.4" height="26" fill="#fff"/>
+<rect x="1008" y="561" width="18" height="18" rx="4" fill="#ca8a04"/>
+<text x="1034" y="575" font-size="15.5" font-weight="800" fill="#111827" text-anchor="start" >Event pipeline  ·  runs locally today</text>
+<rect x="1068" y="658" width="64" height="64" rx="15" fill="url(#g_ca8a04)" filter="url(#sh)"/>
+<g transform="translate(1100,690)" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="-14" cy="0" r="6" fill="#fff" stroke="none"/><circle cx="12" cy="-14" r="5" fill="#fff" stroke="none"/><circle cx="12" cy="14" r="5" fill="#fff" stroke="none"/><path d="M-9,-2 L8,-12 M-9,3 L8,12"/></g>
+<text x="1100" y="746" font-size="15.5" font-weight="700" fill="#111827" text-anchor="middle" >Kafka</text>
+<text x="1100" y="765" font-size="13" font-weight="500" fill="#475569" text-anchor="middle" >topic clicks, 3 partitions</text>
+<rect x="1298" y="658" width="64" height="64" rx="15" fill="url(#g_16a34a)" filter="url(#sh)"/>
+<g transform="translate(1330,690)" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><rect x="-16" y="-14" width="32" height="28" rx="2"/><rect x="-7" y="-6" width="14" height="12" fill="#fff" stroke="none"/><path d="M-22,-8 h6 M-22,0 h6 M-22,8 h6 M16,-8 h6 M16,0 h6 M16,8 h6"/></g>
+<text x="1330" y="746" font-size="15.5" font-weight="700" fill="#111827" text-anchor="middle" >analytics-service</text>
+<text x="1330" y="765" font-size="13" font-weight="500" fill="#475569" text-anchor="middle" >:8083  consumer + stats</text>
+<rect x="1298" y="898" width="64" height="64" rx="15" fill="url(#g_16a34a)" filter="url(#sh)"/>
+<g transform="translate(1330,930)" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="0" cy="-13" rx="16" ry="6"/><path d="M-16,-13 v26 a16,6 0 0 0 32,0 v-26"/><path d="M-16,0 a16,6 0 0 0 32,0"/></g>
+<text x="1330" y="986" font-size="15.5" font-weight="700" fill="#111827" text-anchor="middle" >PostgreSQL</text>
+<text x="1330" y="1005" font-size="13" font-weight="500" fill="#475569" text-anchor="middle" >clicks table</text>
+<polyline points="1135,690 1294,690" fill="none" stroke="#111827" stroke-width="1.8" stroke-dasharray="6 5" marker-end="url(#ar)" stroke-linejoin="round"/>
+<rect x="1185.0" y="670" width="60" height="20" fill="#fff"/>
+<text x="1215" y="685" font-size="13" font-weight="600" fill="#111827" text-anchor="middle" >consume</text>
+<polyline points="1330,780 1330,892" fill="none" stroke="#111827" stroke-width="1.8" stroke-dasharray="6 5" marker-end="url(#ar)" stroke-linejoin="round"/>
+<rect x="1252.0" y="824" width="156" height="20" fill="#fff"/>
+<text x="1330" y="839" font-size="13" font-weight="600" fill="#111827" text-anchor="middle" >insert, ignore duplicates</text>
+<polyline points="750,452 750,470 955,470 955,690 1064,690" fill="none" stroke="#111827" stroke-width="1.8" stroke-dasharray="6 5" marker-end="url(#ar)" stroke-linejoin="round"/>
+<rect x="886.0" y="588" width="138" height="20" fill="#fff"/>
+<text x="955" y="603" font-size="13" font-weight="600" fill="#111827" text-anchor="middle" >click event, may drop</text>
+<polyline points="470,452 470,545 1330,545 1330,652" fill="none" stroke="#111827" stroke-width="1.8" stroke-dasharray="6 5" marker-end="url(#ar)" stroke-linejoin="round"/>
+<rect x="795.0" y="533" width="210" height="20" fill="#fff"/>
+<text x="900" y="548" font-size="13" font-weight="600" fill="#111827" text-anchor="middle" >owner stats request, internal key</text>
+<text x="60" y="1112" font-size="12.5" font-weight="500" fill="#64748b" text-anchor="start" >Dotted arrows are calls over the network. Icons are generic, not vendor logos.</text>
+</svg>

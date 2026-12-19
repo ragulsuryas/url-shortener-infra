@@ -1,0 +1,23 @@
+# link-service on the local k3d cluster
+name: link-service
+image:
+  repository: link-service
+  tag: local
+  pullPolicy: Never      # the image was loaded with k3d image import, so never pull from the internet
+port: 8081
+replicas: 1              # one copy: without a shared JWT key each copy would sign tokens differently
+env:
+  DB_URL: jdbc:postgresql://postgres:5432/link_service
+  DB_USERNAME: link_service
+  REDIS_HOST: redis
+  REDIS_PORT: "6379"
+  MANAGEMENT_ENDPOINTS: health,prometheus
+  MANAGEMENT_OTLP_METRICS_EXPORT_ENABLED: "false"   # nothing listens for pushed metrics. Prometheus reads them instead
+  BASE_URL: http://go.localhost:8080
+  CORS_ALLOWED_ORIGINS: http://localhost:5173
+  CODE_SHUFFLE_KEY: dev-shuffle-key   # local test value only
+secretEnv:
+  - { name: DB_PASSWORD, secret: postgres-secret, key: LINK_PASSWORD }
+ingress:
+  enabled: true
+  host: api.localhost

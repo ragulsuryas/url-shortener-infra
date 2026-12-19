@@ -1,0 +1,23 @@
+flowchart LR
+    in(["GET /code"]) --> C["<b>RedirectController</b><br/>reads Referer header"]
+    C --> S["<b>CodeShuffler</b><br/>Base62 decode,<br/>unshuffle to id"]
+    S --> CB["<b>CircuitBreakerCache</b><br/>500 ms Redis timeout<br/>breaker skips a failing Redis"]
+    CB -->|"hit"| ANS
+    CB -.->|"miss, skipped or error"| REPO["<b>LinkRepository</b><br/>primary key lookup<br/>read-only DB role"]
+    REPO --> ANS{"Link found<br/>and not expired?"}
+    ANS -->|"active"| OK(["302 Location"])
+    ANS -->|"unknown"| NF(["404"])
+    ANS -->|"expired"| GONE(["410"])
+    OK -.->|"after answering"| P["<b>ClickPublisher</b><br/>async, never awaited,<br/>drops and counts on failure"]
+    P -.-> K{{"Kafka<br/>clicks"}}
+    CB <-->|"get / put, 5 min TTL"| RD[("Redis")]
+    REPO --> PG[("PostgreSQL")]
+
+    classDef hot fill:#fee2e2,stroke:#dc2626,color:#111
+    classDef store fill:#fef9c3,stroke:#ca8a04,color:#111
+    classDef ok fill:#dcfce7,stroke:#16a34a,color:#111
+    classDef bad fill:#f1f5f9,stroke:#64748b,color:#111
+    class C,S,CB,REPO,P hot
+    class RD,PG,K store
+    class OK ok
+    class NF,GONE bad
