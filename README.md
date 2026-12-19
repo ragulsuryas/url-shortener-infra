@@ -183,13 +183,25 @@ docker stop analytics-kafka        # "dropped" clicks rise, redirect p99 stays f
 
 | | |
 |---|---|
-| ✅ **Built and deployed** | link-service, redirect-service, web UI (Cloud Run) |
-| ✅ **Built, runs locally** | analytics-service, Kafka pipeline, Prometheus and Grafana |
-| 🛠️ **Next** | Tracing and logs (Tempo, Loki), alert rules, **k6 load test** |
-| 📋 **Planned** | Terraform, Helm, GKE, benchmark report, decision records, runbook |
+| ✅ **Built and deployed** | link-service, redirect-service, web UI (Cloud Run, Neon Postgres, Upstash Redis) |
+| ✅ **Built, runs locally** | analytics-service and the Kafka pipeline, Prometheus and Grafana |
+| ✅ **Local Kubernetes** | k3d cluster (1 control node, 2 workers), Helm chart, in-cluster Prometheus and Grafana, k6 load tests |
+| 🛠️ **Next** | Tracing and logs (Tempo, Loki), alert rules, rolling-deploy test, cloud benchmark |
+| 📋 **Planned** | Terraform, GKE or k3s on cloud VMs, decision records |
 
-> **Known limits.** There is no benchmark yet, so the p99 target is a goal and not a result. Click counts are approximate.
-> A deleted link can keep redirecting for up to 5 minutes (cache). Analytics and Kafka are not in the cloud yet.
+### Load test results (local k3d cluster on one laptop, k6 on the same machine)
+| Scenario | Result |
+|---|---|
+| Hot keys, 1,000 req/s | p50 2.6 ms, p95 6.2 ms, **p99 11 ms**, 0 errors |
+| Redis stopped mid-run, 1,000 req/s | **0 failed requests**, p99 13 ms, circuit breaker opened |
+| Cold keys, 1,000 req/s (three runs) | p50 2.5 to 4.8 ms, p99 between 27 and 223 ms, 0 errors |
+| Hot keys, 3,000 req/s | 0 errors, but p99 about 510 ms: past this setup's limit |
+
+Full method, every run and the open questions are in [docs/benchmarks.md](docs/benchmarks.md). Kafka was off during these runs.
+
+> **Known limits.** Benchmarks come from one laptop, not production hardware. The p99 goal of 50 ms was met on the cached path at 1,000 req/s and missed on the database path and at 3,000 req/s.
+> A slow tail (about 1 request in 1,000 above 300 ms) and a few failed requests right after a pod restart are not yet explained.
+> Click counts are approximate. A deleted link can keep redirecting for up to 5 minutes (cache). Analytics and Kafka are not in the cloud yet.
 
 <br>
 

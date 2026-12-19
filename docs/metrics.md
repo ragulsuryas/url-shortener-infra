@@ -14,7 +14,7 @@ Dashboard file: `observability/grafana/dashboards/overview.json` (uid `url-short
 | Metric | Labels | Meaning |
 |---|---|---|
 | `redirect_cache_lookups_total` | `result` = hit, miss, skipped, error | Redis cache outcomes. `skipped` means the breaker was open |
-| `circuitbreaker_state` | | 0 closed, 1 open, 2 half-open. Closed is healthy |
+| `circuitbreaker_state` | | 0 closed, 1 half-open, 2 open. Closed is healthy. The breaker leaves OPEN only when a request arrives after the 10 s wait, so with no traffic it can keep showing OPEN |
 | `circuitbreaker_failure_rate` | | Share of recent Redis calls that failed |
 | `clicks_published_total` | | Click events handed to Kafka |
 | `clicks_publish_failed_total` | | Clicks dropped because Kafka did not answer in time (accepted trade-off) |

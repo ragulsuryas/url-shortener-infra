@@ -55,24 +55,24 @@ All latencies are k6's measure-phase values, which include the k3d proxy and Tra
 - **Failures right after a restart:** a few dozen requests fail or hang in the first seconds after `kubectl rollout restart`. Suspected: traffic still sent to pods that are shutting down. Unproven. See [troubleshooting.md](troubleshooting.md).
 - One run each. Repeat and report ranges before quoting a single figure.
 
-## Still to run
-| Scenario | Command | Why |
-|---|---|---|
-| Cold keys, 1,000/s | `k6 run -e MODE=cold -e RATE=1000 -e DURATION=2m k6/redirect.js` | The worst case: Postgres serves most reads |
-| Hot keys, 3,000/s | `k6 run -e MODE=hot -e RATE=3000 -e DURATION=2m k6/redirect.js` | Where does latency start to rise? |
-| Redis stopped | Run the hot test, then `kubectl scale deploy/redis -n urlshort --replicas=0` after about a minute, and `--replicas=1` about 30 s later | Backs the claim that redirects survive a Redis outage. Expect higher latency, no errors |
-| Pod killed | Run the hot test, then `kubectl delete pod <one redirect pod> -n urlshort` | Shows Kubernetes replacing it |
-| Low rate (200/s) | `k6 run -e MODE=hot -e RATE=200 -e DURATION=2m k6/redirect.js` | Tells load effects from environment noise in the tail |
-| Break point | Raise `RATE` until errors or latency blow up | The real limit of this setup |
-
-Fill in the results below as each one is run.
+## More scenarios (all on the same local k3d setup, measure phase)
 
 | Scenario | Rate | p50 | p95 | p99 | p99.9 | Failed | Notes |
 |---|---|---|---|---|---|---|---|
-| Cold keys | 1,000/s | | | | | | |
-| Hot keys | 3,000/s | | | | | | |
-| Redis stopped | 1,000/s | | | | | | |
-| Pod killed | 1,000/s | | | | | | |
+| Cold keys, run A | 1,000/s | 4.8 ms | 8.2 ms | 146 ms | 531 ms | 0 of 126,329 | Goal missed |
+| Cold keys, run B (Redis partly warm from run A) | 1,000/s | 3.1 ms | 6.5 ms | 27 ms | 380 ms | 0 of 126,557 | Goal met, but not a clean cold run |
+| Cold keys, run C (Redis flushed first) | 1,000/s | 2.5 ms | 6.2 ms | 223 ms | 379 ms | 0 of 126,437 | Goal missed |
+| Hot keys, higher load | 3,000/s | 7.1 ms | 118 ms | 512 ms | 974 ms | 0 of 378,078 | Goal missed. k6 dropped 4,424 iterations (about 1.2%), so the load generator also fell behind |
+| Hot keys, **Redis stopped** for part of the run | 1,000/s | 3.0 ms | 6.7 ms | 13.2 ms | 204 ms | **0 of 187,445** | 3 minutes measured. Breaker went OPEN on both pods |
+
+### What these show
+- **Cold keys:** the typical request stays fast (p50 2.5 to 4.8 ms, p95 6 to 8 ms) with no errors, but p99 swung between 27 and 223 ms across three runs and missed the goal in two of them. The database path has a heavier tail than the cached path. Cause not investigated. Candidates: Postgres reading random pages that are not in memory yet, and the laptop sharing CPU.
+- **3,000 requests per second:** no errors, but latency climbs steeply from p90 upward. On this setup the limit lies somewhere between 1,000 and 3,000 requests per second. The bottleneck was not identified (threads, CPU, Redis or the load generator itself).
+- **Redis stopped:** redirects kept working with **zero failed requests**. Prometheus confirms the breaker reached OPEN on both redirect pods, about 141,600 cache lookups skipped Redis (served from Postgres) and only about 420 Redis calls failed before the breaker tripped. p99 stayed at 13 ms over the run. Caveat: this was hot keys, so the database served a small set of frequently read rows that stay in its memory. Redis down with cold keys was not tested.
+
+## Not run
+- Pod killed during load, a low-rate (200/s) run, a break-point search between 1,000 and 3,000/s, and a rolling deploy under load.
+- Kafka enabled, analytics deployed, and anything on a cloud environment.
 
 ## How to quote these on a resume
 Only measured numbers, with the setup: "k6 on a local k3d cluster, p99 of about 11 ms at 1,000 requests per second, 0% errors (warm)". Not "production" and not "handles millions".
